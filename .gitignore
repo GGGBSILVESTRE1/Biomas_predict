@@ -1,0 +1,5 @@
+data/
+*.jpg
+*.ps1
+.venv/
+__pycache__/
