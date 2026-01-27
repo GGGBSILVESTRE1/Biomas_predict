@@ -3,3 +3,4 @@ data/
 *.ps1
 .venv/
 __pycache__/
+*.pth

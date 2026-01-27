@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+from sklearn.preprocessing import StandardScaler
 
 
 def mapear_estacao(date):
@@ -23,6 +24,10 @@ def prepare_dataframe(df):
     df["Estacao"] = df["Sampling_Date"].apply(mapear_estacao)
 
     df["height_log"] = np.log1p(df["Height_Ave_cm"])
+
+    scaler = StandardScaler()
+    cols_para_escalar = ["Pre_GSHH_NDVI", "height_log"]
+    df[cols_para_escalar] = scaler.fit_transform(df[cols_para_escalar])
 
     df_encoded = pd.get_dummies(
         df, columns=["Species", "State", "Estacao"], drop_first=False
